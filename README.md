@@ -1,7 +1,7 @@
 # YouTube KOL Dashboard YouTube达人数据
 
 A lightweight tool to collect YouTube KOL data via YouTube Data API, generate Excel reports with a built‑in dashboard, and provide a friendly GUI + macOS app for non‑CLI users.
-可实现对任意品牌的获取其Youtube上的达人的数据。
+可实现对任意品牌获取其Youtube上的达人的数据，视频播放量，点赞量，前十大KOL，每个时间段达人视频数量。
 
 ## Features
 - Multi‑keyword search with optional filter keywords
