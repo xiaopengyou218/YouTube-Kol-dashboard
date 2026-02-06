@@ -32,3 +32,12 @@ cd skillwithSpreadSheet
 
 ## License
 MIT (or update as needed)
+
+## Screenshots
+
+- Add screenshots of the GUI and Dashboard here.
+
+## Releases
+
+- Download the latest macOS package from GitHub Releases.
+
