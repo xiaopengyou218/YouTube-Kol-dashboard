@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS
+.DS_Store
+
+# Local API key
+.yt_api_key
+
+# Outputs
+*.xlsx
+*.csv
+*.tsv
+*.zip
+
+# Logs
+*.log
+
+# Runtime
+.first_run

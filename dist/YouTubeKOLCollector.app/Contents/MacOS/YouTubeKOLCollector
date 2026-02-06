@@ -1,0 +1,47 @@
+#!/bin/zsh
+cd "/Users/charles/Documents/codex_vibe_coding/skillwithSpreadSheet" || exit 1
+if lsof -iTCP:5177 -sTCP:LISTEN >/dev/null 2>&1; then
+  RESP=$(osascript -e "display dialog \"端口 5177 已被占用。是否一键关闭占用进程？\" buttons {\"取消\",\"关闭端口\"} default button \"关闭端口\"")
+  if echo "$RESP" | grep -q "关闭端口"; then
+    lsof -tiTCP:5177 -sTCP:LISTEN | xargs kill -9
+  fi
+fi
+PORT=5177
+if lsof -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
+  PORT=$(python3 - <<"PY"
+import socket
+s=socket.socket()
+s.bind(("127.0.0.1",0))
+print(s.getsockname()[1])
+s.close()
+PY
+  )
+fi
+export YTKOL_PORT=$PORT
+lsof -iTCP:5177 -sTCP:LISTEN >/dev/null 2>&1
+if [ $? -eq 0 ]; then
+  osascript -e "display dialog \"端口 5177 已被占用，请关闭已有 GUI 或重启电脑。\" buttons {\"OK\"}"
+  exit 1
+fi
+curl -fsS -m 3 https://clients3.google.com/generate_204 >/dev/null 2>&1
+if [ $? -ne 0 ]; then
+  osascript -e "display dialog \"未检测到网络连接（HTTP 检测失败），请检查网络后重试。\" buttons {\"OK\"}"
+  exit 1
+fi
+/usr/bin/python3 "/Users/charles/Documents/codex_vibe_coding/skillwithSpreadSheet/scripts/bootstrap.py"
+if [ $? -eq 2 ]; then
+  osascript -e "display dialog \"未找到 .yt_api_key。请在项目根目录创建该文件（可参考 .yt_api_key.example）。\" buttons {\"OK\"}"
+  exit 1
+fi
+if [ $? -ne 0 ]; then
+  osascript -e "display dialog "依赖安装失败，请运行 Install_Dependencies.command" buttons {"OK"}"
+  exit 1
+fi
+/usr/bin/python3 "/Users/charles/Documents/codex_vibe_coding/skillwithSpreadSheet/scripts/youtube_gui.py" &
+if [ ! -f "/Users/charles/Documents/codex_vibe_coding/skillwithSpreadSheet/.first_run" ]; then
+  touch "/Users/charles/Documents/codex_vibe_coding/skillwithSpreadSheet/.first_run"
+  open "/Users/charles/Documents/codex_vibe_coding/skillwithSpreadSheet/HELP.md"
+fi
+sleep 1
+open "http://127.0.0.1:$YTKOL_PORT"
+osascript -e "display dialog \"提示：YouTube Data API 有配额限制，如当天请求过多可能失败。\" buttons {\"OK\"}"
